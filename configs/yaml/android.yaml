@@ -28,12 +28,10 @@ provider-base: &provider-base
   interval: 86400
   exclude-filter: "(?i)剩余流量|到期时间|套餐到期|订阅更新"
   health-check:
-    enable: true
+    enable: false # 不做周期健康检查，切换节点时按需手动测速
     url: https://www.gstatic.com/generate_204
     expected-status: 204
-    interval: 600 # 使用中的订阅集合每 10 分钟检查节点健康状态
     timeout: 5000
-    lazy: true # 订阅集合未被使用时跳过周期检查，并非仅检查所选节点
 
 proxy-providers:
   Airport-One:
@@ -89,28 +87,16 @@ dns:
 # 策略组配置模板
 # select 类型策略组基础配置（手动选择，无需健康检查）
 select-base: &select-base {}
-# url-test/fallback 策略组的健康检查配置
-group-base: &group-base
-  interval: 600 # 与 provider 保持一致，同 URL 的订阅节点检查由 provider 复用
-  lazy: true # 未切换到当前策略组时不主动测速
-  timeout: 5000
-  url: "https://www.gstatic.com/generate_204"
-  expected-status: 204
-  max-failed-times: 2 # 连接失败达到阈值时触发强制健康检查
-  # hidden: true
-
 # 所有机场订阅列表
 all-providers: &all-providers
   - Airport-One
   - Airport-Two
   - Airport-Three
 
-# 地区分组基础配置（继承 group-base 的健康检查参数）
+# 地区分组按节点名称筛选，手动选择节点
 region-base: &region-base
-  <<: *group-base # 合并健康检查配置
-  type: url-test
+  type: select
   use: *all-providers
-  tolerance: 50
   empty-fallback: REJECT # 地区组没有候选节点时明确拒绝，避免空组回退直连
   # hidden: true
 
@@ -121,7 +107,6 @@ ai-sub-base: &ai-sub-base
     [
       AI,
       Proxy,
-      AUTO,
       "🇺🇸 | 美国 US",
       "🇹🇼 | 台湾 TW",
       "🇯🇵 | 日本 JP",
@@ -141,7 +126,6 @@ proxy-groups:
     type: select
     <<: *select-base
     proxies:
-      - AUTO
       - "🇭🇰 | 香港 HK"
       - "🇹🇼 | 台湾 TW"
       - "🇯🇵 | 日本 JP"
@@ -157,13 +141,6 @@ proxy-groups:
     include-all: true
     icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png
 
-  - name: AUTO
-    type: url-test
-    <<: *group-base
-    use: *all-providers
-    tolerance: 50 # 新节点至少快 50ms 才切换；设为 0 可严格追随最低延迟，但更容易抖动
-    icon: https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Speedtest.png
-
   # 应用策略组
   - name: AI
     type: select
@@ -171,7 +148,6 @@ proxy-groups:
     proxies:
       [
         Proxy,
-        AUTO,
         "🇺🇸 | 美国 US",
         "🇹🇼 | 台湾 TW",
         "🇯🇵 | 日本 JP",
@@ -203,7 +179,6 @@ proxy-groups:
     proxies:
       [
         Proxy,
-        AUTO,
         "🇭🇰 | 香港 HK",
         "🇹🇼 | 台湾 TW",
         "🇯🇵 | 日本 JP",
