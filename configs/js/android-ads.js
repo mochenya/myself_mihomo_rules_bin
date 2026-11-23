@@ -27,9 +27,10 @@ function main(config) {
 
 // DNS 服务器地址
 const directDns = [
-  // 国内 DNS
+  // 仅用纯 IP DoH：避免二次解析并兼容公共 Wi-Fi
+  "https://223.6.6.6/dns-query",
   "https://223.5.5.5/dns-query",
-  "https://doh.pub/dns-query",
+  "https://1.12.12.12/dns-query",
 ];
 const foreignDns = [
   // 国外 DNS（通过 Proxy）
@@ -44,9 +45,10 @@ const fallbackDns = [
   "https://8.8.4.4/dns-query#Proxy",
 ];
 const proxyServerDns = [
-  // 代理节点域名解析
+  // 仅用纯 IP DoH：规避 119.29.29.29 不支持 DoH 并兼容公共 Wi-Fi
+  "https://223.6.6.6/dns-query",
   "https://223.5.5.5/dns-query",
-  "https://119.29.29.29/dns-query",
+  "https://1.12.12.12/dns-query",
 ];
 
 // DNS 配置
@@ -66,7 +68,7 @@ const dnsConfig = {
     "rule-set:private_domain",
     "rule-set:cn_domain",
   ],
-  "default-nameserver": ["223.5.5.5", "119.29.29.29"],
+  "default-nameserver": ["tls://223.5.5.5", "tls://223.6.6.6"],
   nameserver: [...directDns], // 默认 DNS (兜底解析，使用国内 DNS)
   fallback: [...fallbackDns], // 备用境外 DNS（通过 Proxy）
   "proxy-server-nameserver": [...proxyServerDns], // 代理节点域名解析

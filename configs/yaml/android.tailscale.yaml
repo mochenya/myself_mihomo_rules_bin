@@ -85,14 +85,17 @@ dns:
     - "rule-set:private_domain"
     - "rule-set:cn_domain"
     - "+.ts.net" # Tailnet MagicDNS 返回真实 IP，避免虚拟地址影响规则匹配
-  default-nameserver: # 引导 DNS (用于解析 DoH 域名)
+  default-nameserver: # 纯 IP DoT 引导解析，避免循环依赖
     - "tls://223.5.5.5#DIRECT"
+    - "tls://223.6.6.6#DIRECT"
   nameserver: # 未分类域名由境外 DNS 兜底，出口跟随主策略组 Proxy
     - "https://1.1.1.1/dns-query#Proxy"
     - "https://8.8.8.8/dns-query#Proxy"
-  proxy-server-nameserver: &cn-dns # 独立直连解析代理节点域名，避免循环依赖
+  # 仅用纯 IP DoH：避免二次域名解析，兼顾公共 Wi-Fi 443 穿透性
+  proxy-server-nameserver: &cn-dns
+    - "https://223.6.6.6/dns-query#DIRECT"
     - "https://223.5.5.5/dns-query#DIRECT"
-    - "https://doh.pub/dns-query#DIRECT"
+    - "https://1.12.12.12/dns-query#DIRECT"
   direct-nameserver: *cn-dns # DIRECT 出站域名解析
   direct-nameserver-follow-policy: false
   nameserver-policy: # 按域名区分解析上游
