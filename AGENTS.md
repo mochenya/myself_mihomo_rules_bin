@@ -6,7 +6,7 @@
 
 - `configs/yaml/`：包含桌面、安卓和安卓 Tailscale 公开配置；`*.deploy.yaml` 是不纳入 Git 的个人部署配置。
 - `configs/js/`：安卓客户端覆写脚本；`android-ads.js` 额外启用广告拦截。
-- `providers/filter.yaml`：自用域名过滤规则。
+- `providers/filter.yaml`：自用域名过滤规则；`providers/privacy-telemetry.yaml` 及其编译后的 `.mrs`：隐私遥测规则集。
 - `scripts/`：本机部署与上游参考资料下载脚本。
 - `mihomo/docs/`、`mihomo/example_config.yaml`：本地上游参考资料，可能缺失或过时；`mihomo/CLAUDE.md` 提供补充说明。
 
@@ -21,13 +21,15 @@
 仓库没有构建步骤、已配置的测试框架或覆盖率要求。根据改动运行适当检查：
 
 ```bash
-prettier --check 'configs/yaml/*.yaml' 'configs/js/*.js' providers/filter.yaml
+prettier --check 'configs/yaml/*.yaml' 'configs/js/*.js' providers/*.yaml
 bash -n scripts/*.sh
 node --check configs/js/android.js
 node --check configs/js/android-ads.js
 ruby -e 'require "yaml"; Dir["configs/yaml/*.yaml"].each { |f| YAML.load_file(f, aliases: true) }'
 git diff --check
 ```
+
+修改 `providers/privacy-telemetry.yaml` 后，运行 `mihomo convert-ruleset domain yaml providers/privacy-telemetry.yaml providers/privacy-telemetry.mrs`，将源文件与编译结果一起更新。
 
 需要格式化时，使用 `prettier --write` 并指定相同的目标文件。项目使用 Prettier 默认格式；个人部署配置和本地上游资料在 `.prettierignore` 中排除。
 

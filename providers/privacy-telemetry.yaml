@@ -1,0 +1,16 @@
+payload:
+  # T3 Code：包含产品遥测、账号登录、Relay 和官网
+  - "+.t3.codes"
+  # T3 Connect：动态分配的远程中继地址
+  - "+.t3coderelay.com"
+  # T3 Chat：网站及 T3 Connect 账号关联
+  - "+.t3.chat"
+
+  # 以下为第三方共享服务，拦截可能影响其他应用
+  # Clerk SDK 遥测
+  - "clerk-telemetry.com"
+  # Axiom 连接诊断及区域数据接收地址
+  - "api.axiom.co"
+  - "us-east-1.aws.edge.axiom.co"
+  # T3 Code 旧版本的 PostHog 遥测地址
+  - "us.i.posthog.com"

@@ -303,6 +303,13 @@ const proxyGroupConfig = [
   },
   {
     ...selectBase,
+    name: "PrivacyTelemetry",
+    type: "select",
+    proxies: ["REJECT", "DIRECT", "Proxy"],
+    icon: "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io@main/docs/assets/icons/block.svg",
+  },
+  {
+    ...selectBase,
     name: "GlobalBlock",
     type: "select",
     proxies: ["REJECT", "DIRECT"],
@@ -439,6 +446,12 @@ const ruleProviders = {
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft@cn.mrs",
     path: "./ruleset/meta-rules-dat/geosite/microsoft@cn.mrs",
   },
+  // 隐私遥测屏蔽
+  privacy_telemetry: {
+    ...domain_mrs,
+    url: "https://raw.githubusercontent.com/mochenya/myself_mihomo_rules_bin/refs/heads/main/providers/privacy-telemetry.mrs",
+    path: "./ruleset/mochen/privacy-telemetry.mrs",
+  },
   // 自用过滤
   filter: {
     ...domain_yaml,
@@ -449,6 +462,9 @@ const ruleProviders = {
 
 // 路由规则
 const rules = [
+  // 隐私遥测优先于其他通用规则
+  "RULE-SET,privacy_telemetry,PrivacyTelemetry",
+
   // 本地绕行
   "RULE-SET,private_ip,DIRECT,no-resolve",
   "RULE-SET,filter,GlobalDirect",
