@@ -7,12 +7,21 @@
 - `configs/yaml/`：包含桌面、安卓和安卓 Tailscale 公开配置；`*.deploy.yaml` 是不纳入 Git 的个人部署配置。
 - `configs/js/`：安卓客户端覆写脚本；`android-ads.js` 额外启用广告拦截。
 - `providers/filter.yaml`：自用域名过滤规则；`providers/privacy-telemetry.yaml` 及其编译后的 `.mrs`：隐私遥测规则集。
-- `scripts/`：本机部署与上游参考资料下载脚本。
-- `mihomo/docs/`、`mihomo/example_config.yaml`：本地上游参考资料，可能缺失或过时；`mihomo/CLAUDE.md` 提供补充说明。
+- `scripts/`：本机部署与诊断脚本。
 
 ## Mihomo 资料与问题排查
 
-修改或排查 Mihomo 配置时，优先查本地 `mihomo/docs/` 和示例配置；按需使用 Context7 或联网查询，并核对本地文档是否过时。上游项目为 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo)，官方文档为 [MetaCubeX Docs](https://wiki.metacubex.one/)。遇到错误或兼容性问题，可搜索上游 GitHub issues 和 pull requests，结合版本与实际日志判断其是否适用。
+本仓库维护的是 Mihomo 配置，不是 Mihomo 本体。修改或排查配置时，按需查阅 [官方文档](https://wiki.metacubex.one/) 和 [上游仓库](https://github.com/MetaCubeX/mihomo)，结合实际运行版本核对。遇到错误或兼容性问题，可搜索上游 GitHub issues 和 pull requests，结合版本与实际日志判断其是否适用。
+
+需要研究带注释的官方完整配置示例时，可下载到临时文件并按需搜索：
+
+```bash
+MIHOMO_EXAMPLE=$(mktemp)
+curl -fsSL https://raw.githubusercontent.com/MetaCubeX/mihomo/Meta/docs/config.yaml -o "$MIHOMO_EXAMPLE"
+rg -n '^(dns|tun|rules):' "$MIHOMO_EXAMPLE"
+```
+
+示例来自上游 `Meta` 分支，可能与实际使用的版本不同；研究完可删除该临时文件。
 
 ## 修改与验证
 
@@ -31,13 +40,13 @@ git diff --check
 
 修改 `providers/privacy-telemetry.yaml` 后，运行 `mihomo convert-ruleset domain yaml providers/privacy-telemetry.yaml providers/privacy-telemetry.mrs`，将源文件与编译结果一起更新。
 
-需要格式化时，使用 `prettier --write` 并指定相同的目标文件。项目使用 Prettier 默认格式；个人部署配置和本地上游资料在 `.prettierignore` 中排除。
+需要格式化时，使用 `prettier --write` 并指定相同的目标文件。项目使用 Prettier 默认格式；个人部署配置在 `.prettierignore` 中排除。
 
 语法检查不能证明代理连接或规则实际命中；需要时使用对应 Mihomo 版本验证配置，并说明未验证的运行行为。
 
 ## 安全与部署
 
-`*.deploy.yaml` 可能包含订阅凭据：保持 Git 忽略，勿在日志、提交或文档中暴露内容。`scripts/deploy-config.sh` 会复制配置并停止、启动本机服务；执行前确认目标、影响和授权。`scripts/download-mihomo-resources.sh` 会替换本地上游文档，运行前检查是否有需要保留的更改。
+`*.deploy.yaml` 可能包含订阅凭据：保持 Git 忽略，勿在日志、提交或文档中暴露内容。`scripts/deploy-config.sh` 会复制配置并停止、启动本机服务；执行前确认目标、影响和授权。
 
 ## 提交与拉取请求
 
