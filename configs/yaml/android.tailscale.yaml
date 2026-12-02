@@ -447,13 +447,13 @@ rules:
   - IP-CIDR,100.64.0.0/10,Tailscale,no-resolve # Tailnet IPv4；注意运营商 CGNAT 也可能使用此范围
   # - IP-CIDR,192.168.50.0/24,Tailscale,no-resolve # 可选：改成你自己发布的子网路由
 
-  # 隐私遥测优先于其他通用规则
-  - RULE-SET,privacy_telemetry,PrivacyTelemetry
-
   # 本地绕行
   - RULE-SET,private_ip,DIRECT,no-resolve
   - RULE-SET,filter,GlobalDirect
   - RULE-SET,private_domain,DIRECT
+
+  # 隐私遥测优先于其他通用规则
+  - RULE-SET,privacy_telemetry,PrivacyTelemetry
 
   # 广告拦截
   - RULE-SET,awavenue_ads_domain,AdBlock

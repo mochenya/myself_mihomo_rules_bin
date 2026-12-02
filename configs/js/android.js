@@ -456,14 +456,14 @@ const ruleProviders = {
 
 // 路由规则
 const rules = [
-  // 隐私遥测优先于其他通用规则
-  "RULE-SET,privacy_telemetry,PrivacyTelemetry",
-
   // 本地绕行
   "RULE-SET,private_ip,DIRECT,no-resolve",
   "RULE-SET,filter,GlobalDirect",
   "RULE-SET,private_domain,DIRECT",
   // "RULE-SET,applications,GlobalDirect",
+
+  // 隐私遥测优先于其他通用规则
+  "RULE-SET,privacy_telemetry,PrivacyTelemetry",
 
   // Gemini 独立分流，须位于通用 AI 和 Google 前
   "RULE-SET,google_gemini,Gemini",

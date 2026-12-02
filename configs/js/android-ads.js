@@ -462,14 +462,14 @@ const ruleProviders = {
 
 // 路由规则
 const rules = [
-  // 隐私遥测优先于其他通用规则
-  "RULE-SET,privacy_telemetry,PrivacyTelemetry",
-
   // 本地绕行
   "RULE-SET,private_ip,DIRECT,no-resolve",
   "RULE-SET,filter,GlobalDirect",
   "RULE-SET,private_domain,DIRECT",
   // "RULE-SET,applications,GlobalDirect",
+
+  // 隐私遥测优先于其他通用规则
+  "RULE-SET,privacy_telemetry,PrivacyTelemetry",
 
   // 广告拦截
   "RULE-SET,category-ads_domain,GlobalBlock",
