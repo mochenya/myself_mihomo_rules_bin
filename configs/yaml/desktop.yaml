@@ -443,7 +443,8 @@ rules:
   - RULE-SET,private_ip,DIRECT,no-resolve
   - RULE-SET,filter,GlobalDirect
   - RULE-SET,private_domain,DIRECT
-  - RULE-SET,applications,GlobalDirect
+  # aria2c 和 qBittorrent 跳过 applications，继续按目标域名和 IP 分流。
+  - AND,((NOT,((PROCESS-NAME-REGEX,(?i)^(aria2c|qbittorrent(-nox|\.exe)?)$))),(RULE-SET,applications)),GlobalDirect
 
   # 隐私遥测优先于其他通用规则
   - RULE-SET,privacy_telemetry,PrivacyTelemetry
