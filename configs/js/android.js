@@ -440,6 +440,18 @@ const ruleProviders = {
     url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft@cn.mrs",
     path: "./ruleset/meta-rules-dat/geosite/microsoft@cn.mrs",
   },
+  // Apple 国内直连（App Store / 系统更新 / 国内 CDN）
+  "apple-cn_domain": {
+    ...domain_mrs,
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple-cn.mrs",
+    path: "./ruleset/meta-rules-dat/geosite/apple-cn.mrs",
+  },
+  // Apple 中国区（apple.com.cn / iCloud 中国 / 国内 iTunes）
+  "apple@cn_domain": {
+    ...domain_mrs,
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple@cn.mrs",
+    path: "./ruleset/meta-rules-dat/geosite/apple@cn.mrs",
+  },
   // 隐私遥测屏蔽
   privacy_telemetry: {
     ...domain_mrs,
@@ -482,6 +494,10 @@ const rules = [
 
   // Microsoft CN
   "RULE-SET,microsoft@cn_domain,GlobalDirect",
+
+  // Apple 国内直连，须位于 geolocation-!cn 前
+  "RULE-SET,apple-cn_domain,GlobalDirect",
+  "RULE-SET,apple@cn_domain,GlobalDirect",
 
   // 地区分流与兜底
   "RULE-SET,cn_domain,GlobalDirect",
