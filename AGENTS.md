@@ -23,6 +23,8 @@ rg -n '^(dns|tun|rules):' "$MIHOMO_EXAMPLE"
 
 示例来自上游 `Meta` 分支，可能与实际使用的版本不同；研究完可删除该临时文件。
 
+配置中的 GitHub 仓库文件统一使用 `fastly.jsdelivr.net/gh/{owner}/{repo}@{branch}/{path}` 加速，确保中国大陆首次导入配置或节点时能正常下载规则集和图标；仅 `providers/filter.yaml` 例外，保持 raw 直链，因其日常很少改动，修改后需立即生效（避开 jsDelivr 分支缓存）。
+
 ## 修改与验证
 
 遵循现有格式：YAML 使用两空格缩进；JS 沿用现有两空格缩进和对象风格；Shell 脚本使用 Bash。配置和脚本名称使用小写及连字符，个人配置使用 `.deploy.yaml` 后缀。规则按顺序匹配，调整时检查专用规则是否位于通用规则之前，并同步检查相关 YAML 和 JS。

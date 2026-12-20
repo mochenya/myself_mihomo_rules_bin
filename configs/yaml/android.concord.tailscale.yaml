@@ -326,95 +326,95 @@ rule-anchor:
 rule-providers:
   private_domain:
     <<: *domain_mrs
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs"
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs"
     path: "./ruleset/meta-rules-dat/geosite/private.mrs"
 
   fake_ip_filter_text:
     <<: *domain_text
-    url: "https://raw.githubusercontent.com/juewuy/ShellCrash/refs/heads/dev/public/fake_ip_filter.list"
+    url: "https://fastly.jsdelivr.net/gh/juewuy/ShellCrash@dev/public/fake_ip_filter.list"
     path: "./ruleset/meta-rules-dat/list/fake_ip_filter.list"
 
   private_ip:
     <<: *ip_mrs
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs"
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/private.mrs"
     path: "./ruleset/meta-rules-dat/geoip/private.mrs"
 
   cn_domain:
     <<: *domain_mrs
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs"
     path: "./ruleset/meta-rules-dat/geosite/cn.mrs"
 
   cn_ip:
     <<: *ip_mrs
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs"
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs"
     path: "./ruleset/meta-rules-dat/geoip/cn.mrs"
 
   geolocation-!cn_domain:
     <<: *domain_mrs
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs"
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/geolocation-!cn.mrs"
     path: "./ruleset/meta-rules-dat/geosite/geolocation-!cn.mrs"
 
   tld-cn_domain:
     <<: *domain_mrs
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tld-cn.mrs"
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/tld-cn.mrs"
     path: "./ruleset/meta-rules-dat/geosite/tld-cn.mrs"
 
   # 广告拦截
   awavenue_ads_domain:
     <<: *domain_mrs
-    url: "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.mrs"
+    url: "https://fastly.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Clash.mrs"
     path: "./ruleset/awavenue/AWAvenue-Ads-Rule-Clash.mrs"
 
   # google-ads_domain:
   #   <<: *domain_mrs
-  #   url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-ads.mrs"
+  #   url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google-ads.mrs"
   #   path: "./ruleset/meta-rules-dat/geosite/google-ads.mrs"
 
   telegram_ip:
     <<: *ip_mrs
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs"
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/telegram.mrs"
     path: "./ruleset/meta-rules-dat/geoip/telegram.mrs"
 
   # ChatGPT / OpenAI
   openai_domain:
     <<: *domain_mrs
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.mrs"
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/openai.mrs"
     path: "./ruleset/meta-rules-dat/geosite/openai.mrs"
 
   # Claude / Anthropic
   anthropic_domain:
     <<: *domain_mrs
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.mrs"
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/anthropic.mrs"
     path: "./ruleset/meta-rules-dat/geosite/anthropic.mrs"
 
   # 境外 AI 服务汇总
   category_ai_non_cn_domain:
     <<: *domain_mrs
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs"
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ai-!cn.mrs"
     path: "./ruleset/meta-rules-dat/geosite/category-ai-!cn.mrs"
 
   # Gemini
   google_gemini:
     <<: *domain_mrs
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-gemini.mrs"
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google-gemini.mrs"
     path: "./ruleset/meta-rules-dat/geosite/google-gemini.mrs"
 
   # Google
   google_domain:
     <<: *domain_mrs
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs"
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/google.mrs"
     path: "./ruleset/meta-rules-dat/geosite/google.mrs"
 
   # Microsoft CN
   microsoft@cn_domain:
     <<: *domain_mrs
-    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft@cn.mrs"
+    url: "https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft@cn.mrs"
     path: "./ruleset/meta-rules-dat/geosite/microsoft@cn.mrs"
 
   # 隐私遥测屏蔽
   privacy_telemetry:
     <<: *domain_mrs
-    url: "https://raw.githubusercontent.com/mochenya/myself_mihomo_rules_bin/refs/heads/main/providers/privacy-telemetry.mrs"
+    url: "https://fastly.jsdelivr.net/gh/mochenya/myself_mihomo_rules_bin@main/providers/privacy-telemetry.mrs"
     path: "./ruleset/mochen/privacy-telemetry.mrs"
 
   # 自用过滤
