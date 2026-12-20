@@ -1,5 +1,12 @@
 # Repository Guidelines
 
+## 硬性规则
+
+- **DNS 仅限加密**：只用 DoH/DoT（优先纯 IP）；禁止明文 UDP/TCP 53 DNS，包括 `nameserver`、`default-nameserver`、`fallback`、`nameserver-policy` 等字段。
+- **不读 `*.deploy.yaml`**：保持 Git 忽略；可能含订阅凭据，不 `cat`/`grep`/`diff`/输出其内容。确需修改时仅按明确指示做不暴露内容的替换，或交由用户自行编辑。
+- **凭据零暴露**：订阅链接、Token、密码等不得出现在日志、提交、文档或回复中。
+- **部署前先授权**：运行 `scripts/deploy-config.sh`（会停止并重启本机服务）前确认目标、影响与授权。
+
 ## 项目结构与职责
 
 本仓库维护 Mihomo 的 YAML 配置、Clash 客户端 JS 覆写脚本和辅助脚本：
@@ -45,10 +52,6 @@ git diff --check
 需要格式化时，使用 `prettier --write` 并指定相同的目标文件。项目使用 Prettier 默认格式；个人部署配置在 `.prettierignore` 中排除。
 
 语法检查不能证明代理连接或规则实际命中；需要时使用对应 Mihomo 版本验证配置，并说明未验证的运行行为。
-
-## 安全与部署
-
-`*.deploy.yaml` 可能包含订阅凭据：保持 Git 忽略，勿在日志、提交或文档中暴露内容。`scripts/deploy-config.sh` 会复制配置并停止、启动本机服务；执行前确认目标、影响和授权。
 
 ## 提交与拉取请求
 
