@@ -326,14 +326,6 @@ const ip_mrs = {
   proxy: "Proxy",
 };
 
-const domain_yaml = {
-  type: "http",
-  behavior: "domain",
-  format: "yaml",
-  interval: 86400,
-  proxy: "Proxy",
-};
-
 const domain_mrs = {
   type: "http",
   behavior: "domain",
@@ -460,9 +452,9 @@ const ruleProviders = {
   },
   // 自用过滤
   filter: {
-    ...domain_yaml,
-    url: "https://raw.githubusercontent.com/mochenya/myself_mihomo_rules_bin/refs/heads/main/providers/filter.yaml",
-    path: "./ruleset/mochen/filter.yaml",
+    ...domain_mrs,
+    url: "https://fastly.jsdelivr.net/gh/mochenya/myself_mihomo_rules_bin@main/providers/filter.mrs",
+    path: "./ruleset/mochen/filter.mrs",
   },
 };
 

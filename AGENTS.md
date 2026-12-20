@@ -5,6 +5,7 @@
 - **DNS 仅限加密**：只用 DoH/DoT（优先纯 IP）；禁止明文 UDP/TCP 53 DNS，包括 `nameserver`、`default-nameserver`、`fallback`、`nameserver-policy` 等字段。
 - **不读 `*.deploy.yaml`**：保持 Git 忽略；可能含订阅凭据，不 `cat`/`grep`/`diff`/输出其内容。确需修改时仅按明确指示做不暴露内容的替换，或交由用户自行编辑。
 - **凭据零暴露**：订阅链接、Token、密码等不得出现在日志、提交、文档或回复中。
+- **规则集优先 `.mrs`**：自写规则集保留 YAML 源文件并编译为同名 `.mrs`；配置与 JS 中的规则集引用统一使用 `format: mrs` 指向 `.mrs`（外部规则集同样优先选 `.mrs`）。修改任一源文件后，运行 `mihomo convert-ruleset domain yaml providers/<name>.yaml providers/<name>.mrs` 重新编译，源文件与 `.mrs` 一起提交。
 - **部署前先授权**：运行 `scripts/deploy-config.sh`（会停止并重启本机服务）前确认目标、影响与授权。
 
 ## 项目结构与职责
@@ -13,7 +14,7 @@
 
 - `configs/yaml/`：包含桌面、安卓和安卓 Tailscale 公开配置；`*.deploy.yaml` 是不纳入 Git 的个人部署配置。
 - `configs/js/`：安卓客户端覆写脚本；`android-ads.js` 额外启用广告拦截。
-- `providers/filter.yaml`：自用域名过滤规则；`providers/privacy-telemetry.yaml` 及其编译后的 `.mrs`：隐私遥测规则集。
+- `providers/`：自写域名规则集源文件（`filter.yaml`、`privacy-telemetry.yaml`）及其编译后的 `.mrs`。
 - `scripts/`：本机部署与诊断脚本。
 
 ## Mihomo 资料与问题排查
@@ -30,7 +31,7 @@ rg -n '^(dns|tun|rules):' "$MIHOMO_EXAMPLE"
 
 示例来自上游 `Meta` 分支，可能与实际使用的版本不同；研究完可删除该临时文件。
 
-配置中的 GitHub 仓库文件统一使用 `fastly.jsdelivr.net/gh/{owner}/{repo}@{branch}/{path}` 加速，确保中国大陆首次导入配置或节点时能正常下载规则集和图标；仅 `providers/filter.yaml` 例外，保持 raw 直链，因其日常很少改动，修改后需立即生效（避开 jsDelivr 分支缓存）。
+配置中的 GitHub 仓库文件统一使用 `fastly.jsdelivr.net/gh/{owner}/{repo}@{branch}/{path}` 加速，确保中国大陆首次导入配置或节点时能正常下载规则集和图标。
 
 ## 修改与验证
 
@@ -46,8 +47,6 @@ node --check configs/js/android-ads.js
 ruby -e 'require "yaml"; Dir["configs/yaml/*.yaml"].each { |f| YAML.load_file(f, aliases: true) }'
 git diff --check
 ```
-
-修改 `providers/privacy-telemetry.yaml` 后，运行 `mihomo convert-ruleset domain yaml providers/privacy-telemetry.yaml providers/privacy-telemetry.mrs`，将源文件与编译结果一起更新。
 
 需要格式化时，使用 `prettier --write` 并指定相同的目标文件。项目使用 Prettier 默认格式；个人部署配置在 `.prettierignore` 中排除。
 
