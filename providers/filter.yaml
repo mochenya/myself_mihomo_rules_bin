@@ -7,3 +7,5 @@ payload:
   - "+.qianwenai.com"
   # 高德地图
   - "+.aliapp.org"
+  # Stylekit
+  - "+.stylekit.top"
