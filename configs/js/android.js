@@ -67,6 +67,7 @@ const dnsConfig = {
     "rule-set:fake_ip_filter_text",
     "rule-set:private_domain",
     "rule-set:cn_domain",
+    "rule-set:ollama",
   ],
   "default-nameserver": ["tls://223.5.5.5", "tls://223.6.6.6"],
   nameserver: [...directDns], // 默认 DNS (兜底解析，使用国内 DNS)
@@ -449,6 +450,12 @@ const ruleProviders = {
     ...domain_mrs,
     url: "https://fastly.jsdelivr.net/gh/mochenya/myself_mihomo_rules_bin@main/providers/privacy-telemetry.mrs",
     path: "./ruleset/mochen/privacy-telemetry.mrs",
+  },
+  // Ollama 模型下载域名（Fake-IP 过滤）
+  ollama: {
+    ...domain_mrs,
+    url: "https://fastly.jsdelivr.net/gh/mochenya/myself_mihomo_rules_bin@main/providers/ollama.mrs",
+    path: "./ruleset/mochen/ollama.mrs",
   },
   // 自用过滤
   filter: {

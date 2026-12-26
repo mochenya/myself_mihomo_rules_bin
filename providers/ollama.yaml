@@ -1,0 +1,9 @@
+payload:
+  # Ollama 拉取模型时会校验重定向目标 IP，Fake-IP(198.18.0.0/15) 会被判为非公网导致下载失败；
+  # 这些下载域名需返回真实 IP，另含 Hugging Face 官方及镜像域名。
+  - "+.ollama.ai"
+  - "+.ollama.com"
+  - "+.r2.cloudflarestorage.com"
+  - "+.hf.co"
+  - "+.huggingface.co"
+  - "+.hf-mirror.com"
